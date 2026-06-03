@@ -12,7 +12,7 @@ import { COLORS } from "../constants/colors";
 const HistoryPage: React.FC = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalType, setModalType] = useState("");
 
   // Get year and month from URL params, default to current date if not provided
   const getInitialYearMonth = () => {
@@ -74,7 +74,7 @@ const HistoryPage: React.FC = () => {
   const handleAddExpense = async (data: ExpenseFormData) => {
     try {
       await createExpense(data);
-      setIsModalOpen(false);
+      setModalType("");
       fetchExpenses();
     } catch (error) {
       console.error("Error creating expense:", error);
@@ -148,9 +148,9 @@ const HistoryPage: React.FC = () => {
             onYearChange={handleYearChange}
           />
         </div>
-        <Button variant="primary" onClick={() => setIsModalOpen(true)}>
-          Add Expense
-        </Button>
+          <Button variant="primary" onClick={() => setModalType("expense-modal")}>
+            Add Expense
+          </Button>
       </div>
 
       <MonthNavigation
@@ -180,13 +180,13 @@ const HistoryPage: React.FC = () => {
       </div>
 
       <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={modalType == "expense-modal"}
+        onClose={() => setModalType("")}
         title="Add New Expense"
       >
         <ExpenseForm
           onSubmit={handleAddExpense}
-          onCancel={() => setIsModalOpen(false)}
+          onCancel={() => setModalType("")}
         />
       </Modal>
     </div>
