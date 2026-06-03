@@ -121,9 +121,9 @@ const HistoryPage: React.FC = () => {
     gap: "24px",
   };
 
-  const ActionButtons: React.CSSProperties = {
+  const actionButtons: React.CSSProperties = {
     display: "flex",
-    alignItems: "right",
+    alignItems: "flex-end",
     gap: "4px",
   }
 
@@ -154,7 +154,7 @@ const HistoryPage: React.FC = () => {
             onYearChange={handleYearChange}
           />
         </div>
-        <div style={ActionButtons}>
+        <div style={actionButtons}>
           <Button variant="primary" onClick={() => setModalType("expense-modal")}>
             Add Expense
           </Button>
@@ -191,7 +191,7 @@ const HistoryPage: React.FC = () => {
       </div>
 
       <Modal
-        isOpen={modalType == "expense-modal"}
+        isOpen={modalType === "expense-modal"}
         onClose={() => setModalType("")}
         title="Add New Expense"
       >
@@ -202,7 +202,7 @@ const HistoryPage: React.FC = () => {
       </Modal>
 
       <Modal
-        isOpen={modalType == "category-modal"}
+        isOpen={modalType === "category-modal"}
         onClose={() => setModalType("")}
         title="Add New Category"
       >
