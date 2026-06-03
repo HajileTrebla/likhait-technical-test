@@ -9,11 +9,14 @@ import { ExpenseForm } from "../components/ExpenseForm";
 import { Modal, Button } from "../vibes";
 import { COLORS } from "../constants/colors";
 import { CategoryForm } from "../components/CategoryForm";
+import { useCategories } from "../hooks/useCategories";
 
 const HistoryPage: React.FC = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalType, setModalType] = useState("");
+
+  const { categoryOptions, loadingCategories, loadCategories } = useCategories();
 
   // Get year and month from URL params, default to current date if not provided
   const getInitialYearMonth = () => {
@@ -86,6 +89,7 @@ const HistoryPage: React.FC = () => {
   const handleAddCategory = async (data: CategoryFormData) => {
     try {
       await createCategory(data);
+      await loadCategories();
       setModalType("");
     } catch (error) {
       console.error("Error creating category:", error);
@@ -136,7 +140,7 @@ const HistoryPage: React.FC = () => {
     display: "flex",
     alignItems: "flex-end",
     gap: "4px",
-  }
+  };
 
   const titleStyle: React.CSSProperties = {
     fontSize: "40px",
@@ -209,6 +213,8 @@ const HistoryPage: React.FC = () => {
         <ExpenseForm
           onSubmit={handleAddExpense}
           onCancel={() => setModalType("")}
+          categories={categoryOptions}
+          loadingCategories={loadingCategories}
         />
       </Modal>
 
