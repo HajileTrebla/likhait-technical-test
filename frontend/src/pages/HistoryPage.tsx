@@ -121,6 +121,12 @@ const HistoryPage: React.FC = () => {
     gap: "24px",
   };
 
+  const ActionButtons: React.CSSProperties = {
+    display: "flex",
+    alignItems: "right",
+    gap: "4px",
+  }
+
   const titleStyle: React.CSSProperties = {
     fontSize: "40px",
     fontWeight: 700,
@@ -148,9 +154,14 @@ const HistoryPage: React.FC = () => {
             onYearChange={handleYearChange}
           />
         </div>
+        <div style={ActionButtons}>
           <Button variant="primary" onClick={() => setModalType("expense-modal")}>
             Add Expense
           </Button>
+          <Button variant="primary" onClick={() => setModalType("category-modal")}>
+            Add Category
+          </Button>
+        </div>
       </div>
 
       <MonthNavigation
@@ -188,6 +199,14 @@ const HistoryPage: React.FC = () => {
           onSubmit={handleAddExpense}
           onCancel={() => setModalType("")}
         />
+      </Modal>
+
+      <Modal
+        isOpen={modalType == "category-modal"}
+        onClose={() => setModalType("")}
+        title="Add New Category"
+      >
+        Category Modal Form
       </Modal>
     </div>
   );
