@@ -3,8 +3,7 @@
  */
 
 import React from "react";
-import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
+import { Category, ExpenseFormData } from "../types";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 
@@ -12,6 +11,8 @@ interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
   onSubmit: (data: ExpenseFormData) => Promise<void>;
   onCancel?: () => void;
+  loadingCategories: boolean;
+  categories: Category[];
   submitLabel?: string;
 }
 
@@ -19,6 +20,8 @@ export function ExpenseForm({
   initialData,
   onSubmit,
   onCancel,
+  loadingCategories,
+  categories,
   submitLabel = "Add Expense",
 }: ExpenseFormProps) {
   const { formData, errors, isSubmitting, handleChange, handleSubmit } =
@@ -26,6 +29,11 @@ export function ExpenseForm({
       initialData,
       onSubmit,
     });
+
+  const categoryOptions = categories.map((category) => ({
+    value: category.name,
+    label: category.name,
+  }));
 
   const formStyle: React.CSSProperties = {
     display: "flex",
@@ -38,11 +46,6 @@ export function ExpenseForm({
     gap: "0.5rem",
     marginTop: "0.5rem",
   };
-
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
-    value: category,
-    label: category,
-  }));
 
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
@@ -77,6 +80,7 @@ export function ExpenseForm({
         error={errors.category}
         fullWidth
         required
+        disabled={loadingCategories}
       />
 
       <TextField
@@ -93,7 +97,7 @@ export function ExpenseForm({
         <Button
           type="submit"
           variant="primary"
-          disabled={isSubmitting}
+          disabled={isSubmitting || loadingCategories}
           fullWidth
         >
           {isSubmitting ? "Submitting..." : submitLabel}
